@@ -1,153 +1,195 @@
-<!DOCTYPE html>
-<!--
-  PORTFOLIO PROFISSIONAL - Builders Club
-  Pagina pronta pro aluno publicar como seu portfolio/cartao de visitas.
-  Self-contained: depende so das fontes Google (Bricolage Grotesque + Manrope).
-  Sem build, sem JS externo, sem framework. Funciona aberto direto (file://) e publicado.
-
-  COMO PERSONALIZAR (Ctrl+F):
-    Gabriel Nicolas     -> seu nome
-    São Paulo   -> sua cidade
-    5511930985593   -> seu numero so com numeros (ex: 5585999998888)
-    gabrielrochasa@gmail.com    -> seu e-mail
-  Guias completos: _GUIA-personalizar.md e _GUIA-publicar-github-pages.md
--->
-<html lang="pt-BR">
+<!doctype html>
+<html lang="pt-BR" data-type="software" data-radius="soft" data-ground="sage" data-buttons="pill" data-motion>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gabriel Nicolas | Sites, agentes de IA e sistemas que vendem</title>
-<meta name="description" content="Crio sites, sistemas e agentes de IA para empresas no Brasil que querem atrair mais clientes e construir autoridade online.">
-<meta name="theme-color" content="#0b6b5b">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gabriel Nicolas: sites, agentes no WhatsApp e sistemas que vendem</title>
+<meta name="description" content="Crio sites que aparecem no Google, agentes no WhatsApp que respondem em 4 segundos e sistemas sob medida para empresas no Brasil, com entrega em dias.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gabriel Nicolas: sites, agentes no WhatsApp e sistemas que vendem">
+<meta property="og:description" content="Sites que aparecem no Google, agentes no WhatsApp que respondem em 4 segundos e sistemas sob medida com entrega em dias.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f6f8f7">
+<!-- <link rel="canonical" href="https://example.com/"> -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b6b5b'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
 <style>
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; }
-  a { color: #0b6b5b; text-decoration: none; }
-  a:hover { color: #073d34; }
-  ::selection { background: #b8efd6; }
-  img { display: block; max-width: 100%; }
+:root {
+  --p-bg: #f6f8f7; --p-surface: #e9efec; --p-ink: #0d1b16; --p-muted: #45554f;
+  --p-accent: #0b6b5b; --p-accent-ink: #f6f8f7; --p-action: #0b6b5b; --p-action-ink: #f6f8f7;
+  --p-inv-bg: #0d1b16; --p-inv-surface: #14261f; --p-inv-ink: #f6f8f7; --p-inv-muted: #9eb2aa;
+  --p-inv-accent: #5fd0b4; --p-inv-accent-ink: #0d1b16; --p-inv-action: #f6f8f7; --p-inv-action-ink: #0d1b16;
+  --font-display: "Geist", system-ui, sans-serif;
+  --font-text: "Geist", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.045em;
+}
+/* Hero WhatsApp agent panel */
+.hero-panel { height: min(560px, var(--ly-fit)); width: 100%; background: linear-gradient(160deg, #0b6b5b 0%, #0d1b16 75%); border-radius: var(--r-lg); padding: 28px; display: flex; align-items: center; justify-content: center; }
+.wa-mock { width: 100%; max-width: 440px; background: #14261f; color: #f6f8f7; border-radius: 16px; overflow: hidden; box-shadow: 0 24px 60px -24px rgb(0 0 0 / .65), 0 0 0 1px rgb(255 255 255 / .1); }
+.wa-mock__bar { display: flex; align-items: center; gap: 10px; padding: 14px 16px; background: #0b6b5b; color: #f6f8f7; font-size: 14px; font-weight: 500; }
+.wa-mock__dot { width: 8px; height: 8px; border-radius: 50%; background: #5fd0b4; }
+.wa-mock__status { margin-left: auto; font-size: 13px; font-family: var(--font-mono); color: #d5efe7; }
+.wa-mock__body { padding: 16px; display: grid; gap: 10px; font-size: 14px; line-height: 1.45; }
+.wa-b { padding: 10px 12px; border-radius: 10px; max-width: 86%; }
+.wa-b--in { background: #1c3129; color: #e9efec; justify-self: start; }
+.wa-b--out { background: #0b6b5b; color: #f6f8f7; justify-self: end; }
+.wa-b small { display: block; margin-top: 4px; font-size: 13px; color: #b8e3d6; font-family: var(--font-mono); }
+.wa-badge { justify-self: center; margin-top: 4px; padding: 6px 12px; border-radius: 99px; background: rgb(95 208 180 / .16); color: #5fd0b4; font-size: 13px; font-family: var(--font-mono); }
 
-  @keyframes bubbleIn { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: none; } }
-  @keyframes floatY { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-  @keyframes softglow { 0%,100% { opacity:.5; } 50% { opacity:.85; } }
+/* Loop das mensagens entrando uma de cada vez */
+@keyframes waDrop1 {
+  0%, 2%   { opacity: 0; transform: translateY(-8px) scale(.97); }
+  7%, 85%  { opacity: 1; transform: translateY(0) scale(1); }
+  96%, 100%{ opacity: 0; transform: translateY(4px) scale(.98); }
+}
+@keyframes waDrop2 {
+  0%, 10%  { opacity: 0; transform: translateY(-8px) scale(.97); }
+  15%, 85% { opacity: 1; transform: translateY(0) scale(1); }
+  96%, 100%{ opacity: 0; transform: translateY(4px) scale(.98); }
+}
+@keyframes waDrop3 {
+  0%, 20%  { opacity: 0; transform: translateY(-8px) scale(.97); }
+  25%, 85% { opacity: 1; transform: translateY(0) scale(1); }
+  96%, 100%{ opacity: 0; transform: translateY(4px) scale(.98); }
+}
+@keyframes waDrop4 {
+  0%, 30%  { opacity: 0; transform: translateY(-8px) scale(.97); }
+  35%, 85% { opacity: 1; transform: translateY(0) scale(1); }
+  96%, 100%{ opacity: 0; transform: translateY(4px) scale(.98); }
+}
+@keyframes waDrop5 {
+  0%, 39%  { opacity: 0; transform: translateY(-6px) scale(.97); }
+  43%, 85% { opacity: 1; transform: translateY(0) scale(1); }
+  96%, 100%{ opacity: 0; transform: translateY(4px) scale(.98); }
+}
+.wa-mock__body > :nth-child(1) { animation: waDrop1 12s cubic-bezier(.22, 1, .36, 1) infinite; }
+.wa-mock__body > :nth-child(2) { animation: waDrop2 12s cubic-bezier(.22, 1, .36, 1) infinite; }
+.wa-mock__body > :nth-child(3) { animation: waDrop3 12s cubic-bezier(.22, 1, .36, 1) infinite; }
+.wa-mock__body > :nth-child(4) { animation: waDrop4 12s cubic-bezier(.22, 1, .36, 1) infinite; }
+.wa-mock__body > :nth-child(5) { animation: waDrop5 12s cubic-bezier(.22, 1, .36, 1) infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .wa-mock__body > * { animation: none !important; opacity: 1 !important; transform: none !important; }
+}
 
-  /* hover (substitui o style-hover do editor) */
-  .hv-wa:hover { background: #073d34 !important; }
-  .hv-primary:hover { background: #073d34 !important; transform: translateY(-1px); }
-  .hv-ghost:hover { border-color: #0b6b5b !important; color: #0b6b5b !important; }
-  .hv-card { transition: transform .2s, box-shadow .2s; }
-  .hv-card:hover { transform: translateY(-4px); box-shadow: 0 24px 50px -30px rgba(13,27,22,.35); }
-  .hv-lift:hover { transform: translateY(-2px); }
-  .hv-white:hover { color: #fff !important; }
+@media (max-width: 1023px) {
+  main > :is(section, .section), section.hero.hero--split, footer.closing { height: auto !important; min-height: 0 !important; padding-block: 48px !important; }
+  section.hero.hero--split { padding-top: calc(var(--nav) + 28px) !important; padding-bottom: 40px !important; }
+  section.hero.hero--split > .wrap, section.hero.hero--split > .wrap > .hero-text { height: auto !important; }
+  .hero--split .hero__grid { display: flex !important; flex-direction: column !important; align-items: stretch !important; align-content: start !important; gap: 24px !important; }
+  .hero-panel { height: auto !important; min-height: 0 !important; padding: 14px !important; margin-top: 0 !important; display: block !important; }
+  .wa-mock { max-width: none !important; width: 100% !important; }
+}
+@media (max-width: 639px) {
+  main > :is(section, .section), footer.closing { padding-block: 44px !important; }
+  footer.closing { padding-bottom: calc(44px + var(--bar)) !important; }
+  main > .hero { padding-top: calc(var(--nav) + 20px) !important; padding-bottom: 36px !important; }
+  .section-head { margin-bottom: var(--s-5) !important; }
+  .hero-panel { padding: 12px; margin-top: var(--s-4); }
+  .wa-mock__bar { padding: 11px 14px; font-size: 13px; }
+  .wa-mock__body { padding: 12px; gap: 8px; font-size: 13.5px; }
+  .wa-b { padding: 9px 11px; }
+}
 
-  /* responsivo */
-  @media (max-width: 900px) {
-    .hero-grid { grid-template-columns: 1fr !important; gap: 44px !important; padding: 52px 24px 64px !important; }
-    .ad-grid, .svc-grid, .steps-grid, .about-grid { grid-template-columns: 1fr !important; }
-    .h1-hero { font-size: 40px !important; }
-    .h2-big { font-size: 32px !important; }
-    .sec-pad { padding: 64px 24px !important; }
-    .about-photo { max-width: 320px; }
-  }
-  @media (max-width: 480px) {
-    .h1-hero { font-size: 33px !important; }
-    .h2-big { font-size: 27px !important; }
-    .cta-big { font-size: 30px !important; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    * { animation: none !important; }
-    .hv-card, .hv-primary, .hv-lift { transition: none !important; }
-  }
+/* Service cards with real UI panels */
+.svc-cards .card > p { margin-top: var(--s-3); color: var(--ink); }
+.svc-cards .panel { --p-h: 210px; background: var(--p-inv-bg); }
+.svc-cards .panel::before { display: none; }
+.svc-cards .stage > .at-rise { --ax: 20px; --ay: 24px; --fit-max: 320px; }
+.d-pane { background: #14261f; color: #f6f8f7; border-radius: 12px; padding: 16px; font: 400 13px/1.45 var(--font-text); box-shadow: 0 0 0 1px rgb(255 255 255 / .08), 0 20px 40px -20px rgb(0 0 0 / .6); }
+.d-pane h4 { margin: 0 0 10px; font: 500 13px/1.3 var(--font-text); color: #9eb2aa; }
+.d-rows { display: grid; gap: 8px; }
+.d-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 10px; border-radius: 8px; background: rgb(255 255 255 / .05); }
+.d-row b { font-weight: 500; color: #f6f8f7; }
+.d-tag { font-size: 13px; color: #5fd0b4; font-family: var(--font-mono); }
+.d-card-head { display: flex; align-items: center; gap: var(--s-3); }
+.d-card-head .ic-tile { width: 40px; height: 40px; flex: none; }
+@media (max-width: 639px) { .svc-cards .panel { --p-h: 168px; } }
+
+/* Process & word-highlight */
+.cmp-list { list-style: none; padding: 0; margin: var(--s-4) 0 0; display: grid; gap: var(--s-3); font-size: var(--t-body); line-height: 1.5; }
+.cmp-list li { display: flex; gap: var(--s-3); align-items: flex-start; }
+.cmp-mark { flex: none; font-weight: 600; color: var(--p-accent); }
+.cmp-mark--bad { color: var(--p-muted); }
+.wh-box { margin-top: var(--s-6); }
+.wh-box .mo-wh__text { font-size: clamp(22px, 2.2vw, 32px); line-height: 1.3; max-width: 44ch; }
+
+/* About section with Gabriel's photo */
+.about-photo { position: relative; overflow: hidden; border-radius: var(--r-lg); height: min(500px, var(--ly-fit)); width: 100%; background: var(--surface); }
+.about-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; display: block; }
+@media (max-width: 1023px) { .about-photo { height: auto; aspect-ratio: 4 / 3; margin-top: var(--s-5); } }
 </style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
 </head>
 <body>
-<div id="top" style="font-family: 'Manrope', system-ui, sans-serif; color: #10201b; background: #ffffff; overflow-x: hidden;">
+<!-- type: software
+     deal: hero split, nav nav-centre, close close-type, footer footer-dark, rhythm surface-pairs, buttons pill, mark wordmark, brand #f6f8f7 / #0d1b16 / #0b6b5b, type geist
+     moments: word-highlight (#processo) -->
 
-  <!-- HEADER -->
-  <header style="position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.86); backdrop-filter: blur(10px); border-bottom: 1px solid #eceeed;">
-    <div style="max-width: 1180px; margin: 0 auto; padding: 16px 28px; display: flex; align-items: center; justify-content: space-between; gap: 20px;">
-      <a href="#top" style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -.02em; color: #10201b;">Gabriel Nicolas</a>
-      <nav style="display: flex; align-items: center; gap: 26px;">
-        <a href="#servicos" style="font-weight: 600; font-size: 15px; color: #43524d;">Serviços</a>
-        <a href="https://wa.me/5511930985593?text=Oi!%20Vi%20o%20seu%20portf%C3%B3lio%20e%20queria%20saber%20mais." target="_blank" rel="noopener" class="hv-wa" style="display: inline-flex; align-items: center; gap: 9px; background: #0b6b5b; color: #fff; font-weight: 700; font-size: 15px; padding: 11px 20px; border-radius: 999px; box-shadow: 0 6px 18px -8px rgba(11,107,91,.7); transition: background .2s;">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="#fff"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.85 9.85 0 001.599 5.283l-1 3.652 3.891-1.634zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.074-.149-.669-1.611-.916-2.206-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.71.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.29.173-1.414z"/></svg>
-          Chamar no WhatsApp
-        </a>
-      </nav>
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Pular para o conteúdo</a>
+    <a class="nav__logo" href="#top">Gabriel Nicolas</a>
+    <nav class="nav__links" aria-label="Navegação principal">
+      <div class="nav__item"><a class="nav__link" href="#servicos">Serviços</a></div>
+      <div class="nav__item"><a class="nav__link" href="#processo">Processo</a></div>
+      <div class="nav__item"><a class="nav__link" href="#sobre">Sobre</a></div>
+      <div class="nav__item"><a class="nav__link" href="#contato">Contato</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="https://wa.me/5511930985593?text=Oi!%20Vi%20o%20seu%20portf%C3%B3lio%20e%20queria%20saber%20mais." target="_blank" rel="noopener">Falar no WhatsApp</a>
     </div>
-  </header>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Abrir menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
 
-  <!-- HERO -->
-  <section style="position: relative; background: linear-gradient(180deg,#ffffff 0%,#f4f7f5 100%);">
-    <div class="hero-grid" style="max-width: 1180px; margin: 0 auto; padding: 76px 28px 92px; display: grid; grid-template-columns: 1.05fr .95fr; gap: 60px; align-items: center;">
-      <!-- left -->
-      <div>
-        <div style="display: inline-flex; align-items: center; gap: 8px; background: #e4f1ec; color: #0b6b5b; font-weight: 700; font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase; padding: 8px 14px; border-radius: 999px;">
-          <span style="width: 7px; height: 7px; border-radius: 50%; background: #16b56a; box-shadow: 0 0 0 3px rgba(22,181,106,.2);"></span>
-          Presença digital que gera autoridade
+<main id="top">
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="hero-text grid hero__grid">
+        <div class="hero__text span-5">
+          <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>São Paulo · Entrega em dias</p>
+          <h1 id="hero-h">Sites, agentes de IA e sistemas</h1>
+          <p class="hero__lead">Páginas no Google, agentes no WhatsApp que respondem em 4 segundos e sistemas sob medida.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="https://wa.me/5511930985593?text=Oi!%20Vi%20o%20seu%20portf%C3%B3lio%20e%20queria%20saber%20mais." target="_blank" rel="noopener">Falar no WhatsApp<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+            <a class="btn btn--secondary" href="#servicos">Ver serviços</a>
+          </div>
         </div>
-        <h1 class="h1-hero" style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 56px; line-height: 1.03; letter-spacing: -.03em; margin: 22px 0 0; color: #0d1b16;">
-          Seu negócio cresce quando o digital<span style="color: #0b6b5b;"> trabalha por você.</span>
-        </h1>
-        <p style="font-size: 18.5px; line-height: 1.6; color: #45554f; max-width: 520px; margin: 24px 0 0;">
-          Crio sites, sistemas e agentes de IA para empresas no <strong style="color:#0d1b16;">Brasil</strong> que querem atrair mais clientes e construir autoridade online, sem precisar entender nada de tecnologia.
-        </p>
-        <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px;">
-          <a href="https://wa.me/5511930985593?text=Oi!%20Vi%20o%20seu%20portf%C3%B3lio%20e%20queria%20saber%20mais." target="_blank" rel="noopener" class="hv-primary" style="display: inline-flex; align-items: center; gap: 10px; background: #0b6b5b; color: #fff; font-weight: 700; font-size: 16px; padding: 16px 26px; border-radius: 12px; box-shadow: 0 14px 30px -12px rgba(11,107,91,.8); transition: background .2s, transform .2s;">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="#fff"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.85 9.85 0 001.599 5.283l-1 3.652 3.891-1.634zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.074-.149-.669-1.611-.916-2.206-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.71.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.29.173-1.414z"/></svg>
-            Falar comigo agora
-          </a>
-          <a href="#servicos" class="hv-ghost" style="display: inline-flex; align-items: center; gap: 8px; background: #fff; color: #0d1b16; font-weight: 700; font-size: 16px; padding: 16px 24px; border-radius: 12px; border: 1.5px solid #d5ddd9; transition: border-color .2s, color .2s;">Ver serviços</a>
-        </div>
-        <div style="display: flex; flex-wrap: wrap; gap: 22px 30px; margin-top: 38px;">
-          <div style="display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 14.5px; color: #3a4842;"><span style="color:#0b6b5b;">✓</span> Entrega em dias, não meses</div>
-          <div style="display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 14.5px; color: #3a4842;"><span style="color:#0b6b5b;">✓</span> Você fala direto comigo</div>
-          <div style="display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 14.5px; color: #3a4842;"><span style="color:#0b6b5b;">✓</span> Feito pro seu negócio</div>
-        </div>
-      </div>
-
-      <!-- right: simulacao de conversa no whatsapp -->
-      <div style="position: relative; display: flex; justify-content: center;">
-        <div style="position: absolute; inset: -8% -4% -4% -4%; background: radial-gradient(60% 55% at 70% 30%, rgba(11,107,91,.22), transparent 70%); filter: blur(6px); animation: softglow 5s ease-in-out infinite;"></div>
-        <div style="position: relative; width: min(340px, 86vw); background: #0b141a; border-radius: 40px; padding: 12px; box-shadow: 0 40px 80px -30px rgba(7,61,52,.55), 0 0 0 1px rgba(0,0,0,.05); animation: floatY 6s ease-in-out infinite;">
-          <div style="border-radius: 30px; overflow: hidden; background: #efe7dd;">
-            <div style="display: flex; align-items: center; gap: 11px; background: #075e54; padding: 15px 16px 13px;">
-              <div style="width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg,#25d366,#0b6b5b); display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; font-family: 'Bricolage Grotesque',sans-serif;">S</div>
-              <div style="flex: 1; min-width: 0;">
-                <div style="color: #fff; font-weight: 700; font-size: 15px;">Seu Atendimento</div>
-                <div style="color: #a9d8cf; font-size: 12px; display: flex; align-items: center; gap: 6px;">online agora</div>
+        <div class="span-6 start-7">
+          <div class="hero-panel" role="img" aria-label="Simulação de atendimento automático no WhatsApp respondendo em 4 segundos e agendando horário">
+            <div class="wa-mock" aria-hidden="true">
+              <div class="wa-mock__bar">
+                <span class="wa-mock__dot"></span>
+                <span>Seu Atendimento</span>
+                <span class="wa-mock__status">online agora</span>
               </div>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="#cfe9e3"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24 11.4 11.4 0 003.57.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.4 11.4 0 00.57 3.57 1 1 0 01-.25 1.02l-2.2 2.2z"/></svg>
-            </div>
-            <div style="background: #efe7dd; padding: 18px 14px 14px; display: flex; flex-direction: column; gap: 9px; min-height: 320px;">
-              <div style="align-self: center; background: #cfe4dc; color: #4a6b62; font-size: 11px; font-weight: 600; padding: 5px 12px; border-radius: 8px; animation: bubbleIn .5s ease both;">HOJE</div>
-              <div style="align-self: flex-start; max-width: 82%; background: #fff; color: #0d1b16; font-size: 14px; line-height: 1.4; padding: 9px 12px; border-radius: 4px 12px 12px 12px; box-shadow: 0 1px 1px rgba(0,0,0,.08); animation: bubbleIn .5s ease both; animation-delay: .3s;">
-                Oi! Vocês ainda estão atendendo hoje?
-                <span style="display:block; text-align:right; font-size:10px; color:#8a998f; margin-top:3px;">09:41</span>
+              <div class="wa-mock__body">
+                <div class="wa-b wa-b--in">Oi! Vocês ainda estão atendendo hoje?<small>09:41</small></div>
+                <div class="wa-b wa-b--out">Oi! Estamos sim. Quer que eu já reserve um horário para você?<small>09:41</small></div>
+                <div class="wa-b wa-b--in">Pode ser às 15h?<small>09:42</small></div>
+                <div class="wa-b wa-b--out">Fechado! Agendei às 15h e envio um lembrete mais tarde.<small>09:42</small></div>
+                <div class="wa-badge">respondido em 4 segundos</div>
               </div>
-              <div style="align-self: flex-end; max-width: 84%; background: #d9fdd3; color: #0d1b16; font-size: 14px; line-height: 1.4; padding: 9px 12px; border-radius: 12px 4px 12px 12px; box-shadow: 0 1px 1px rgba(0,0,0,.08); animation: bubbleIn .5s ease both; animation-delay: 1s;">
-                Oi! 😊 Estamos sim. Quer que eu já reserve um horário pra você?
-                <span style="display:block; text-align:right; font-size:10px; color:#5aa77e; margin-top:3px;">09:41 ✓✓</span>
-              </div>
-              <div style="align-self: flex-start; max-width: 82%; background: #fff; color: #0d1b16; font-size: 14px; line-height: 1.4; padding: 9px 12px; border-radius: 4px 12px 12px 12px; box-shadow: 0 1px 1px rgba(0,0,0,.08); animation: bubbleIn .5s ease both; animation-delay: 1.7s;">
-                Pode ser 15h?
-                <span style="display:block; text-align:right; font-size:10px; color:#8a998f; margin-top:3px;">09:42</span>
-              </div>
-              <div style="align-self: flex-end; max-width: 84%; background: #d9fdd3; color: #0d1b16; font-size: 14px; line-height: 1.4; padding: 9px 12px; border-radius: 12px 4px 12px 12px; box-shadow: 0 1px 1px rgba(0,0,0,.08); animation: bubbleIn .5s ease both; animation-delay: 2.4s;">
-                Fechado! Agendei às 15h e te mando um lembrete mais tarde 👍
-                <span style="display:block; text-align:right; font-size:10px; color:#5aa77e; margin-top:3px;">09:42 ✓✓</span>
-              </div>
-              <div style="align-self: center; margin-top: 4px; background: #0b6b5b; color: #fff; font-size: 11px; font-weight: 700; padding: 6px 13px; border-radius: 999px; animation: bubbleIn .5s ease both; animation-delay: 3s;">respondido em 4 segundos, sem você fazer nada</div>
-            </div>
-            <div style="display: flex; align-items: center; gap: 8px; background: #efe7dd; padding: 10px 12px 12px;">
-              <div style="flex: 1; background: #fff; border-radius: 999px; padding: 10px 14px; color: #98a29b; font-size: 13px;">Mensagem</div>
-              <div style="width: 40px; height: 40px; border-radius: 50%; background: #0b6b5b; display: flex; align-items: center; justify-content: center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg></div>
             </div>
           </div>
         </div>
@@ -155,149 +197,164 @@
     </div>
   </section>
 
-  <!-- ANTES x DEPOIS -->
-  <section style="background: #0d1b16; color: #fff;">
-    <div class="sec-pad" style="max-width: 1180px; margin: 0 auto; padding: 88px 28px;">
-      <div style="text-align: center; max-width: 640px; margin: 0 auto;">
-        <span style="font-weight: 700; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #5fd0b4;">O problema</span>
-        <h2 class="h2-big" style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px; line-height: 1.08; letter-spacing: -.02em; margin: 14px 0 0;">Você reconhece alguma dessas situações?</h2>
-        <p style="font-size: 17px; line-height: 1.6; color: #a9bab3; margin: 18px 0 0;">Quase todo negócio perde cliente pelo mesmo motivo: a parte técnica trava. É exatamente aí que eu entro.</p>
+  <section class="section ground-surface" id="servicos" style="--hm: 2" aria-labelledby="servicos-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="servicos-h">Três entregas para atrair e organizar clientes. <span class="muted">Sem você precisar entender de tecnologia.</span></h2>
       </div>
-      <div class="ad-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 52px;">
-        <div style="background: #14261f; border: 1px solid #23372e; border-radius: 20px; padding: 32px;">
-          <div style="display: inline-flex; align-items: center; gap: 8px; color: #f3a3a3; font-weight: 700; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 22px;">Hoje, sem estrutura</div>
-          <div style="display: flex; flex-direction: column; gap: 18px;">
-            <div style="display: flex; gap: 13px;"><span style="flex: none; width: 24px; height: 24px; border-radius: 50%; background: rgba(240,120,120,.15); color: #f3a3a3; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px;">✕</span><p style="margin: 0; font-size: 15.5px; line-height: 1.5; color: #cdd8d2;">Não tem clareza se seu site gera demanda de clientes pro negócio.</p></div>
-            <div style="display: flex; gap: 13px;"><span style="flex: none; width: 24px; height: 24px; border-radius: 50%; background: rgba(240,120,120,.15); color: #f3a3a3; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px;">✕</span><p style="margin: 0; font-size: 15.5px; line-height: 1.5; color: #cdd8d2;">Mensagem no WhatsApp fica horas sem resposta e a venda esfria.</p></div>
-            <div style="display: flex; gap: 13px;"><span style="flex: none; width: 24px; height: 24px; border-radius: 50%; background: rgba(240,120,120,.15); color: #f3a3a3; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px;">✕</span><p style="margin: 0; font-size: 15.5px; line-height: 1.5; color: #cdd8d2;">Agenda, cadastro e pedido tudo no caderno ou espalhado em vários grupos e planilhas.</p></div>
+      <div class="grid svc-cards">
+        <article class="card card--row span-4">
+          <div class="d-card-head">
+            <div class="ic-tile"><img class="ic ic-24" src="assets/icons/google-chrome.svg" alt="Chrome" width="24" height="24"></div>
+            <h3 class="t-card">Site que vende</h3>
+          </div>
+          <p>Endereço profissional que aparece no Google e leva quem busca direto para o seu WhatsApp.</p>
+          <div class="panel panel--inset" role="img" aria-label="Estrutura de site para captação no Google e WhatsApp">
+            <div class="stage"><div class="at-rise fit"><div class="d-pane" aria-hidden="true">
+              <h4>Captação direta</h4>
+              <div class="d-rows">
+                <div class="d-row"><b>Busca no Google</b><span class="d-tag">SEO local</span></div>
+                <div class="d-row"><b>Botão WhatsApp</b><span class="d-tag">1 clique</span></div>
+              </div>
+            </div></div></div>
+          </div>
+        </article>
+        <article class="card card--row span-4">
+          <div class="d-card-head">
+            <div class="ic-tile"><img class="ic ic-24" src="assets/icons/whatsapp.svg" alt="WhatsApp" width="24" height="24"></div>
+            <h3 class="t-card">Agente no WhatsApp</h3>
+          </div>
+          <p>Responde seu cliente na hora, dia e noite, tira dúvidas e agenda por você sem perder vendas.</p>
+          <div class="panel panel--inset" role="img" aria-label="Atendimento automático no WhatsApp em 4 segundos">
+            <div class="stage"><div class="at-rise fit"><div class="d-pane" aria-hidden="true">
+              <h4>Atendimento 24h</h4>
+              <div class="d-rows">
+                <div class="d-row"><b>Tempo de resposta</b><span class="d-tag">4s</span></div>
+                <div class="d-row"><b>Agendamento</b><span class="d-tag">automático</span></div>
+              </div>
+            </div></div></div>
+          </div>
+        </article>
+        <article class="card card--row span-4">
+          <div class="d-card-head">
+            <div class="ic-tile"><svg class="ic ic-svg ic-20" role="img" aria-label="Agenda" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4m8-4v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18M9 16l2 2l4-4"/></svg></div>
+            <h3 class="t-card">Sistema sob medida</h3>
+          </div>
+          <p>Agenda, cadastro e controle de pedidos num só lugar, para aposentar o caderno e as planilhas.</p>
+          <div class="panel panel--inset" role="img" aria-label="Painel com agenda, clientes e pedidos centralizados">
+            <div class="stage"><div class="at-rise fit"><div class="d-pane" aria-hidden="true">
+              <h4>Controle diário</h4>
+              <div class="d-rows">
+                <div class="d-row"><b>Agenda e clientes</b><span class="d-tag">centralizado</span></div>
+                <div class="d-row"><b>Pedidos</b><span class="d-tag">em dia</span></div>
+              </div>
+            </div></div></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="processo" style="--hm: 2" data-moment="word-highlight" aria-labelledby="processo-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="processo-h">Do gargalo atual ao sistema no ar. <span class="muted">Atendimento direto, do primeiro contato à entrega.</span></h2>
+      </div>
+      <div class="grid">
+        <article class="card m-nolift span-6">
+          <p class="t-label muted">Hoje, sem estrutura</p>
+          <h3 class="t-card">Onde o negócio perde clientes</h3>
+          <ul class="cmp-list">
+            <li><span class="cmp-mark cmp-mark--bad" aria-hidden="true">✕</span><span>Não tem clareza se o site gera demanda real.</span></li>
+            <li><span class="cmp-mark cmp-mark--bad" aria-hidden="true">✕</span><span>Mensagem no WhatsApp fica horas parada e a venda esfria.</span></li>
+            <li><span class="cmp-mark cmp-mark--bad" aria-hidden="true">✕</span><span>Agenda, cadastro e pedidos espalhados em caderno e planilhas.</span></li>
+          </ul>
+        </article>
+        <article class="card m-nolift span-6">
+          <p class="t-label muted">Como funciona comigo</p>
+          <h3 class="t-card">Três passos até a entrega</h3>
+          <ul class="cmp-list">
+            <li><span class="cmp-mark" aria-hidden="true">1</span><span>Você me chama no WhatsApp e conversamos sem termo técnico.</span></li>
+            <li><span class="cmp-mark" aria-hidden="true">2</span><span>Monto a proposta para o seu momento com valor especial inicial.</span></li>
+            <li><span class="cmp-mark" aria-hidden="true">3</span><span>Coloco no ar em dias e acompanho os ajustes de perto.</span></li>
+          </ul>
+        </article>
+      </div>
+      <div class="wh-box">
+        <p class="mo-wh__text">Quando o site atrai, o <strong>agente</strong> responde na hora e o sistema organiza a rotina, você para de perder venda por demora.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-surface" id="sobre" aria-labelledby="sobre-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-6">
+          <div class="section-head">
+            <h2 id="sobre-h">Sou o Gabriel Nicolas, de São Paulo.</h2>
+            <p class="measure">Comecei a trabalhar com tecnologia por um motivo prático: ajudar dono de negócio a vender mais e perder menos tempo com tarefa manual.</p>
+            <p class="measure">Meu trabalho é resolver um problema concreto da sua empresa e deixar a parte técnica comigo. Você fala direto comigo no WhatsApp, sem intermediários.</p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn--secondary" href="#contato">Ver contato e e-mail</a>
           </div>
         </div>
-        <div style="background: linear-gradient(160deg,#0b6b5b,#073d34); border: 1px solid #127c68; border-radius: 20px; padding: 32px; box-shadow: 0 30px 60px -30px rgba(11,107,91,.9);">
-          <div style="display: inline-flex; align-items: center; gap: 8px; color: #b8f5df; font-weight: 700; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 22px;">Depois, comigo</div>
-          <div style="display: flex; flex-direction: column; gap: 18px;">
-            <div style="display: flex; gap: 13px;"><span style="flex: none; width: 24px; height: 24px; border-radius: 50%; background: rgba(255,255,255,.18); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px;">✓</span><p style="margin: 0; font-size: 15.5px; line-height: 1.5; color: #eafaf4;">Uma página que gera demanda e vendas pro negócio.</p></div>
-            <div style="display: flex; gap: 13px;"><span style="flex: none; width: 24px; height: 24px; border-radius: 50%; background: rgba(255,255,255,.18); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px;">✓</span><p style="margin: 0; font-size: 15.5px; line-height: 1.5; color: #eafaf4;">Um agente que responde na hora, dia e noite, e não deixa venda escapar.</p></div>
-            <div style="display: flex; gap: 13px;"><span style="flex: none; width: 24px; height: 24px; border-radius: 50%; background: rgba(255,255,255,.18); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px;">✓</span><p style="margin: 0; font-size: 15.5px; line-height: 1.5; color: #eafaf4;">Um sistema simples pra organizar agenda, clientes e pedidos num lugar só.</p></div>
+        <div class="span-6 start-7">
+          <div class="about-photo">
+            <img src="EU.jpg" alt="Retrato de Gabriel Nicolas" width="640" height="640" loading="lazy" decoding="async" data-source="client" data-subject="Gabriel Nicolas">
           </div>
         </div>
       </div>
     </div>
   </section>
+</main>
 
-  <!-- SERVIÇOS -->
-  <section id="servicos" style="background: #f4f7f5;">
-    <div class="sec-pad" style="max-width: 1180px; margin: 0 auto; padding: 88px 28px;">
-      <span style="font-weight: 700; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #0b6b5b;">O que eu faço por você</span>
-      <h2 class="h2-big" style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px; line-height: 1.08; letter-spacing: -.02em; margin: 14px 0 0; max-width: 560px; color: #0d1b16;">Três formas de trazer mais resultado pro seu negócio</h2>
-      <div class="svc-grid" style="display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; margin-top: 48px;">
-        <div class="hv-card" style="background: #fff; border: 1px solid #e6ebe8; border-radius: 20px; padding: 30px;">
-          <div style="width: 52px; height: 52px; border-radius: 14px; background: #e4f1ec; display: flex; align-items: center; justify-content: center; margin-bottom: 22px;">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0b6b5b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/></svg>
-          </div>
-          <h3 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 21px; margin: 0 0 10px; color: #0d1b16;">Site ou página que vende</h3>
-          <p style="margin: 0; font-size: 15.5px; line-height: 1.6; color: #4c5c56;">Um endereço profissional que aparece no Google e leva quem te acha direto pro seu WhatsApp, pronto pra fechar.</p>
+<footer class="footer closing footer--dark ground-inverse" id="contato" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Vamos conversar sobre o seu projeto</h2>
+        <p class="t-lead">Me chama no WhatsApp. A conversa é rápida, sem compromisso, e você já sai com um caminho claro do que dá para melhorar.</p>
+      </div>
+      <a class="btn btn--primary btn--xl" href="https://wa.me/5511930985593?text=Oi!%20Vi%20o%20seu%20portf%C3%B3lio%20e%20queria%20saber%20mais." target="_blank" rel="noopener">Falar no WhatsApp<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-5">
+          <a class="nav__logo" href="#top">Gabriel Nicolas</a>
+          <p class="footer__lede">Sites, agentes de WhatsApp e sistemas sob medida para empresas no Brasil.</p>
         </div>
-        <div class="hv-card" style="background: #fff; border: 1px solid #e6ebe8; border-radius: 20px; padding: 30px;">
-          <div style="width: 52px; height: 52px; border-radius: 14px; background: #e4f1ec; display: flex; align-items: center; justify-content: center; margin-bottom: 22px;">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0b6b5b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 01-9 8.5 8.5 8.5 0 01-3.9-.9L3 21l1.9-4.1A8.38 8.38 0 013.5 11 8.5 8.5 0 0112 3a8.5 8.5 0 019 8.5z"/></svg>
-          </div>
-          <h3 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 21px; margin: 0 0 10px; color: #0d1b16;">Agente no WhatsApp</h3>
-          <p style="margin: 0; font-size: 15.5px; line-height: 1.6; color: #4c5c56;">Responde seu cliente na hora, dia e noite, tira dúvidas e agenda por você. Nenhuma venda perdida por demora.</p>
+        <div class="span-3 start-7 footer__col">
+          <h3>Navegação</h3>
+          <ul>
+            <li><a href="#servicos">Serviços</a></li>
+            <li><a href="#processo">Processo</a></li>
+            <li><a href="#sobre">Sobre</a></li>
+          </ul>
         </div>
-        <div class="hv-card" style="background: #fff; border: 1px solid #e6ebe8; border-radius: 20px; padding: 30px;">
-          <div style="width: 52px; height: 52px; border-radius: 14px; background: #e4f1ec; display: flex; align-items: center; justify-content: center; margin-bottom: 22px;">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0b6b5b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-          </div>
-          <h3 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 21px; margin: 0 0 10px; color: #0d1b16;">Sistema sob medida</h3>
-          <p style="margin: 0; font-size: 15.5px; line-height: 1.6; color: #4c5c56;">Agenda, cadastro e controle do seu jeito, num só lugar. Chega de anotar tudo no caderno e perder informação.</p>
+        <div class="span-3 footer__col">
+          <h3>Contato</h3>
+          <ul>
+            <li><a href="https://wa.me/5511930985593?text=Oi!%20Vi%20o%20seu%20portf%C3%B3lio%20e%20queria%20saber%20mais." target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><a href="mailto:gabrielrochasa@gmail.com">Enviar e-mail</a></li>
+            <li>São Paulo, Brasil</li>
+          </ul>
         </div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Gabriel Nicolas</span>
+        <span>Product names and logos are trademarks of their owners</span>
       </div>
     </div>
-  </section>
+  </div>
+</footer>
 
-  <!-- COMO FUNCIONA -->
-  <section style="background: #fff;">
-    <div class="sec-pad" style="max-width: 1180px; margin: 0 auto; padding: 88px 28px;">
-      <span style="font-weight: 700; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #0b6b5b;">Como funciona</span>
-      <h2 class="h2-big" style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px; line-height: 1.08; letter-spacing: -.02em; margin: 14px 0 0; max-width: 560px; color: #0d1b16;">Simples, do primeiro contato até a entrega</h2>
-      <div class="steps-grid" style="display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin-top: 48px; position: relative;">
-        <div>
-          <div style="width: 46px; height: 46px; border-radius: 12px; background: #0b6b5b; color: #fff; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque',sans-serif; font-weight: 800; font-size: 20px; margin-bottom: 20px;">1</div>
-          <h3 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 20px; margin: 0 0 9px; color: #0d1b16;">Você me chama no WhatsApp</h3>
-          <p style="margin: 0; font-size: 15.5px; line-height: 1.6; color: #4c5c56;">A gente conversa sobre o seu negócio e onde dá pra ganhar mais cliente. Sem termo técnico.</p>
-        </div>
-        <div>
-          <div style="width: 46px; height: 46px; border-radius: 12px; background: #0b6b5b; color: #fff; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque',sans-serif; font-weight: 800; font-size: 20px; margin-bottom: 20px;">2</div>
-          <h3 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 20px; margin: 0 0 9px; color: #0d1b16;">Eu monto a proposta</h3>
-          <p style="margin: 0; font-size: 15.5px; line-height: 1.6; color: #4c5c56;">Mostro o que faz sentido pro seu momento e combino um valor especial pro primeiro trabalho.</p>
-        </div>
-        <div>
-          <div style="width: 46px; height: 46px; border-radius: 12px; background: #0b6b5b; color: #fff; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque',sans-serif; font-weight: 800; font-size: 20px; margin-bottom: 20px;">3</div>
-          <h3 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 20px; margin: 0 0 9px; color: #0d1b16;">Entrego e acompanho</h3>
-          <p style="margin: 0; font-size: 15.5px; line-height: 1.6; color: #4c5c56;">Coloco no ar e fico por perto pra ajustar o que precisar. Você não fica sozinho depois.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+<nav class="actionbar" aria-label="Ação rápida">
+  <a class="btn btn--primary" href="https://wa.me/5511930985593?text=Oi!%20Vi%20o%20seu%20portf%C3%B3lio%20e%20queria%20saber%20mais." target="_blank" rel="noopener">Falar no WhatsApp</a>
+</nav>
 
-  <!-- QUEM SOU -->
-  <section style="background: #f4f7f5;">
-    <div class="about-grid sec-pad" style="max-width: 1180px; margin: 0 auto; padding: 88px 28px; display: grid; grid-template-columns: .8fr 1.2fr; gap: 56px; align-items: start;">
-      <div>
-        <span style="font-weight: 700; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #0b6b5b;">Quem sou</span>
-        <img src="EU.jpg" alt="Foto de Gabriel Nicolas" class="about-photo" style="margin-top: 24px; width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 20px;">
-      </div>
-      <div>
-        <h2 class="h2-big" style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 34px; line-height: 1.12; letter-spacing: -.02em; margin: 0; color: #0d1b16;">Sou o Gabriel Nicolas, de São Paulo.</h2>
-        <p style="font-size: 17.5px; line-height: 1.65; color: #45554f; margin: 22px 0 0;">Comecei a trabalhar com tecnologia por um motivo simples: ajudar dono de negócio a vender mais e perder menos tempo com tarefa manual. Não gosto de complicar.</p>
-        <p style="font-size: 17.5px; line-height: 1.65; color: #45554f; margin: 18px 0 0;">Meu trabalho é resolver um problema concreto do seu negócio e deixar a parte técnica comigo. Se você topar, o primeiro passo é uma conversa rápida no WhatsApp, sem compromisso.</p>
-        <a href="https://wa.me/5511930985593?text=Oi!%20Vi%20o%20seu%20portf%C3%B3lio%20e%20queria%20saber%20mais." target="_blank" rel="noopener" class="hv-wa" style="display: inline-flex; align-items: center; gap: 10px; margin-top: 28px; background: #0b6b5b; color: #fff; font-weight: 700; font-size: 16px; padding: 14px 24px; border-radius: 12px; transition: background .2s;">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.85 9.85 0 001.599 5.283l-1 3.652 3.891-1.634zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.074-.149-.669-1.611-.916-2.206-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.71.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.29.173-1.414z"/></svg>
-          Conversar comigo
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA FINAL -->
-  <section style="background: linear-gradient(160deg,#0b6b5b,#073d34); color: #fff;">
-    <div style="max-width: 760px; margin: 0 auto; padding: 92px 28px; text-align: center;">
-      <h2 class="cta-big" style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 42px; line-height: 1.08; letter-spacing: -.02em; margin: 0;">Vamos conversar sobre como usar tecnologia pra vender mais sem mais esforço?</h2>
-      <p style="font-size: 18px; line-height: 1.6; color: #c8e8de; margin: 20px 0 0;">Me chama no WhatsApp. A conversa é rápida, sem compromisso, e você já sai com um caminho claro do que dá pra melhorar.</p>
-      <a href="https://wa.me/5511930985593?text=Oi!%20Vi%20o%20seu%20portf%C3%B3lio%20e%20queria%20saber%20mais." target="_blank" rel="noopener" class="hv-lift" style="display: inline-flex; align-items: center; gap: 10px; margin-top: 32px; background: #fff; color: #073d34; font-weight: 700; font-size: 17px; padding: 17px 30px; border-radius: 12px; box-shadow: 0 18px 40px -18px rgba(0,0,0,.5); transition: transform .2s;">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="#073d34"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.85 9.85 0 001.599 5.283l-1 3.652 3.891-1.634zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.074-.149-.669-1.611-.916-2.206-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.71.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.29.173-1.414z"/></svg>
-        Falar comigo no WhatsApp
-      </a>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer style="background: #0b141a; color: #cdd8d2;">
-    <div style="max-width: 1180px; margin: 0 auto; padding: 52px 28px; display: flex; flex-wrap: wrap; gap: 28px; justify-content: space-between; align-items: flex-start;">
-      <div style="max-width: 340px;">
-        <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 20px; color: #fff;">Gabriel Nicolas</div>
-        <p style="margin: 12px 0 0; font-size: 14.5px; line-height: 1.6; color: #8fa39b;">Sites, agentes de WhatsApp e sistemas sob medida para empresas no Brasil.</p>
-      </div>
-      <div style="display: flex; gap: 40px;">
-        <div style="display: flex; flex-direction: column; gap: 10px;">
-          <span style="font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #5e716a;">Contato</span>
-          <a href="https://wa.me/5511930985593?text=Oi!%20Vi%20o%20seu%20portf%C3%B3lio%20e%20queria%20saber%20mais." target="_blank" rel="noopener" class="hv-white" style="color: #cdd8d2; font-size: 14.5px; transition: color .2s;">WhatsApp</a>
-          <a href="mailto:gabrielrochasa@gmail.com" class="hv-white" style="color: #cdd8d2; font-size: 14.5px; transition: color .2s;">E-mail</a>
-        </div>
-        <div style="display: flex; flex-direction: column; gap: 10px;">
-          <span style="font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #5e716a;">Onde atuo</span>
-          <span style="color: #cdd8d2; font-size: 14.5px;">Brasil</span>
-        </div>
-      </div>
-    </div>
-    <div style="border-top: 1px solid #1c2a24;"><div style="max-width: 1180px; margin: 0 auto; padding: 18px 28px; font-size: 13px; color: #5e716a;">© Gabriel Nicolas. Feito pra vender mais no digital.</div></div>
-  </footer>
-
-  <!-- FLOAT WHATSAPP -->
-  <a href="https://wa.me/5511930985593?text=Oi!%20Vi%20o%20seu%20portf%C3%B3lio%20e%20queria%20saber%20mais." target="_blank" rel="noopener" class="hv-lift" aria-label="Falar no WhatsApp" style="position: fixed; right: 22px; bottom: 22px; z-index: 60; display: inline-flex; align-items: center; gap: 10px; background: #25d366; color: #073d34; font-weight: 700; font-size: 15px; padding: 13px 20px; border-radius: 999px; box-shadow: 0 14px 30px -8px rgba(37,211,102,.7); transition: transform .2s;">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="#073d34"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.85 9.85 0 001.599 5.283l-1 3.652 3.891-1.634zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.074-.149-.669-1.611-.916-2.206-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.71.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.29.173-1.414z"/></svg>
-    WhatsApp
-  </a>
-</div>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
 </body>
 </html>
