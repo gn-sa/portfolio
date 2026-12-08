@@ -304,7 +304,7 @@ section { padding-block: 84px; }
 }
 .agent-footer span:last-child { color: var(--accent); }
 
-/* Video Presentation Showcase (Cinema Split) */
+/* Interactive Demo Showcase (Cinema Split) */
 .demo-section {
   background: var(--bg-elev);
   border-block: 1px solid var(--border);
@@ -331,12 +331,6 @@ section { padding-block: 84px; }
   grid-template-columns: 1fr 1fr;
   gap: 16px;
   align-items: center;
-}
-.cinema-stage::after {
-  content: "";
-  position: absolute; inset: 0;
-  background: radial-gradient(circle at center, transparent 35%, rgba(6, 9, 14, 0.6) 100%);
-  pointer-events: none;
 }
 .mini-wa, .mini-flow { position: relative; z-index: 1; }
 .mini-wa {
@@ -368,27 +362,6 @@ section { padding-block: 84px; }
 .flow-pill span { font-family: var(--font-mono); font-size: 10.5px; color: var(--sky); }
 .flow-pill--done { border-color: rgba(45, 212, 191, 0.42); }
 .flow-pill--done span { color: var(--accent); }
-
-.play-btn {
-  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-  z-index: 3;
-  display: inline-flex; align-items: center; gap: 12px;
-  padding: 12px 22px 12px 14px;
-  border-radius: 999px;
-  background: rgba(6, 9, 14, 0.9);
-  border: 1px solid var(--border-accent);
-  backdrop-filter: blur(10px);
-  color: var(--ink);
-  font-weight: 600; font-size: 14px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
-  transition: transform .2s ease, border-color .2s ease;
-}
-.play-btn:hover { transform: translate(-50%, -50%) scale(1.04); border-color: var(--accent); }
-.play-btn__icon {
-  width: 38px; height: 38px; border-radius: 50%;
-  background: var(--accent); color: var(--accent-ink);
-  display: grid; place-items: center;
-}
 
 .cinema-info {
   padding: 28px;
@@ -665,51 +638,6 @@ section { padding-block: 84px; }
 }
 .wa-float:hover { transform: scale(1.06); }
 
-/* Modal */
-.modal {
-  position: fixed; inset: 0; z-index: 90;
-  background: rgba(4, 7, 11, 0.86);
-  backdrop-filter: blur(10px);
-  display: none; place-items: center; padding: 20px;
-}
-.modal[data-open="true"] { display: grid; }
-.modal__dialog {
-  width: min(880px, 100%);
-  background: var(--bg-elev);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-xl);
-  overflow: hidden;
-  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.85);
-}
-.modal__head {
-  display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  padding: 16px 22px;
-  border-bottom: 1px solid var(--border);
-}
-.modal__close {
-  width: 34px; height: 34px; border-radius: 50%;
-  border: 1px solid var(--border);
-  display: grid; place-items: center; color: var(--ink-soft);
-}
-.modal__close:hover { background: rgba(255,255,255,0.06); color: var(--ink); }
-.modal__body { padding: 22px; }
-.modal__player {
-  aspect-ratio: 16 / 9;
-  border-radius: var(--radius-md);
-  background: #06090e;
-  border: 1px solid var(--border);
-  overflow: hidden;
-  display: grid; place-items: center;
-}
-.modal__player video, .modal__player iframe { width: 100%; height: 100%; border: 0; }
-.modal__placeholder { text-align: center; padding: 28px; max-width: 46ch; }
-.modal__placeholder h4 { margin: 12px 0 8px; font-size: 18px; }
-.modal__placeholder p { margin: 0; font-size: 14px; color: var(--ink-soft); }
-.modal__placeholder code {
-  font-family: var(--font-mono); font-size: 12px;
-  background: rgba(255,255,255,0.07); padding: 2px 6px; border-radius: 5px; color: var(--accent);
-}
-
 /* Responsive */
 @media (max-width: 960px) {
   .hero__grid, .cinema-card, .bento, .bento-card--wide, .about-grid, .faq-grid { grid-template-columns: 1fr; }
@@ -734,8 +662,6 @@ section { padding-block: 84px; }
   .cinema-stage { grid-template-columns: 1fr; min-height: auto; padding: 18px; }
   .timeline, .about-points { grid-template-columns: 1fr; }
   .cta-banner { padding: 38px 20px; }
-  .modal { padding: 12px; }
-  .modal__body { padding: 14px; }
 }
 
 /* Bloco de Demonstração Interativa - Plataforma de Agentes IA */
@@ -918,7 +844,7 @@ section { padding-block: 84px; }
 
         <div class="hero__cta">
           <a class="btn btn--primary btn--lg" href="https://wa.me/5511930985593?text=Oi!%20Vi%20o%20seu%20portf%C3%B3lio%20e%20queria%20saber%20mais." target="_blank" rel="noopener">Falar no WhatsApp</a>
-          <a class="btn btn--secondary btn--lg" href="#demonstracao">Ver demonstração em vídeo</a>
+          <a class="btn btn--secondary btn--lg" href="#demonstracao">Testar agente ao vivo</a>
         </div>
 
         <div class="hero__metrics">
@@ -967,12 +893,12 @@ section { padding-block: 84px; }
     </div>
   </section>
 
-  <!-- VIDEO PRESENTATION -->
+  <!-- INTERACTIVE DEMO -->
   <section class="demo-section" id="demonstracao" aria-labelledby="demo-title">
     <div class="wrap">
-      <span class="eyebrow">Apresentação em vídeo</span>
+      <span class="eyebrow">Demonstração interativa</span>
       <h2 class="section-title" id="demo-title">Veja como o agente funciona na prática.</h2>
-      <p class="section-sub">Demonstração completa mostrando a conversa no WhatsApp, o processamento inteligente e o agendamento automático.</p>
+      <p class="section-sub">Teste agora mesmo o agente de demonstração em tempo real, com triagem inteligente e consulta real de horários.</p>
 
       <div class="cinema-card">
         <div class="cinema-stage">
@@ -991,13 +917,6 @@ section { padding-block: 84px; }
             <div class="flow-pill"><strong>Consulta regras e agenda</strong><span>IA</span></div>
             <div class="flow-pill flow-pill--done"><strong>Confirma e avisa equipe</strong><span>4 seg</span></div>
           </div>
-
-          <button class="play-btn" type="button" id="openVideoBtn" aria-label="Assistir vídeo de apresentação do agente de IA no WhatsApp">
-            <span class="play-btn__icon" aria-hidden="true">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-            </span>
-            <span>Assistir apresentação</span>
-          </button>
         </div>
 
         <div class="cinema-info">
@@ -1304,19 +1223,6 @@ section { padding-block: 84px; }
   <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.26-1.38c1.45.79 3.08 1.21 4.78 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.08c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.38.79-.38h.57c.18 0 .43-.07.67.51.24.58.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.13 1.01 2.09 1.32 2.39 1.47.3.15.48.12.66-.08.18-.2.76-.89.96-1.19.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.07.12.07.7-.17 1.38z"/></svg>
 </a>
 
-<!-- Video Presentation Modal -->
-<div class="modal" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle" data-open="false">
-  <div class="modal__dialog">
-    <div class="modal__head">
-      <strong id="videoModalTitle">Apresentação — Agente de IA no WhatsApp</strong>
-      <button class="modal__close" type="button" id="closeVideoBtn" aria-label="Fechar janela">✕</button>
-    </div>
-    <div class="modal__body">
-      <div class="modal__player" id="videoContainer"></div>
-    </div>
-  </div>
-</div>
-
 <!-- Bloco de Demonstração Interativa - Plataforma de Agentes IA -->
 <div id="demo-agent-backdrop" role="dialog" aria-modal="true" aria-label="Demonstração do Agente de IA">
   <div id="demo-agent-modal">
@@ -1338,11 +1244,6 @@ section { padding-block: 84px; }
 </div>
 
 <script>
-// CONFIGURAÇÃO DO VÍDEO DE APRESENTAÇÃO:
-// Quando gravar o vídeo, coloque o caminho do arquivo local (ex: "video-agente.mp4")
-// ou um link de embed do YouTube (ex: "https://www.youtube.com/embed/SEU_ID").
-const VIDEO_SRC = "";
-
 const navbar = document.getElementById("navbar");
 const menuToggle = document.getElementById("menuToggle");
 menuToggle?.addEventListener("click", () => {
@@ -1365,44 +1266,6 @@ document.querySelectorAll(".faq-item").forEach((item) => {
     btn.setAttribute("aria-expanded", String(!isOpen));
   });
 });
-
-const modal = document.getElementById("videoModal");
-const openBtn = document.getElementById("openVideoBtn");
-const closeBtn = document.getElementById("closeVideoBtn");
-const container = document.getElementById("videoContainer");
-
-function renderVideoContent() {
-  if (VIDEO_SRC && VIDEO_SRC.includes("youtube.com/embed")) {
-    container.innerHTML = `<iframe src="${VIDEO_SRC}?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen title="Demonstração do agente de IA no WhatsApp"></iframe>`;
-  } else if (VIDEO_SRC) {
-    container.innerHTML = `<video src="${VIDEO_SRC}" controls autoplay playsinline></video>`;
-  } else {
-    container.innerHTML = `
-      <div class="modal__placeholder">
-        <span class="agent-tag">Espaço reservado para seu vídeo</span>
-        <h4>Vídeo de apresentação em preparação</h4>
-        <p>Assim que o vídeo estiver pronto, basta colocar o arquivo na pasta e informar o nome em <code>VIDEO_SRC</code> no código do <code>index.html</code>.</p>
-      </div>
-    `;
-  }
-}
-
-function openModal() {
-  renderVideoContent();
-  modal.setAttribute("data-open", "true");
-  document.body.style.overflow = "hidden";
-}
-
-function closeModal() {
-  modal.setAttribute("data-open", "false");
-  container.innerHTML = "";
-  document.body.style.overflow = "";
-}
-
-openBtn?.addEventListener("click", openModal);
-closeBtn?.addEventListener("click", closeModal);
-modal?.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
-document.addEventListener("keydown", (e) => { if (e.key === "Escape" && modal?.getAttribute("data-open") === "true") closeModal(); });
 
 (function () {
   var backdrop = document.getElementById("demo-agent-backdrop");
